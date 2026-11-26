@@ -13,6 +13,7 @@ export const INDICATORS = [
     year: 2024,
     decimals: 0,
     lowerBetter: false,
+    scale: { div: 1000, suffix: 'T' },
     blurb: 'Total economic output at market prices, current US dollars.',
   },
   {
@@ -23,6 +24,7 @@ export const INDICATORS = [
     year: 2024,
     decimals: 0,
     lowerBetter: false,
+    scale: { div: 1000, suffix: 'k' },
     blurb: 'Average economic output per person, current US dollars.',
   },
   {

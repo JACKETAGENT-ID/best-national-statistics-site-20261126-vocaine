@@ -20,6 +20,16 @@ function shortNum(v) {
   return String(v);
 }
 
+// Short axis label for one indicator: GDP in trillions, GDP per capita in
+// thousands, everything else as-is, so a chart never reads "29k billion".
+function scaleLabel(indicator, v) {
+  const s = indicator.scale;
+  if (!s) return shortNum(v);
+  const scaled = v / s.div;
+  const txt = scaled >= 100 ? String(Math.round(scaled)) : scaled.toFixed(1).replace(/\.0$/, '');
+  return txt + s.suffix;
+}
+
 // Vertical bar chart: one bar per country for one indicator.
 // countries: array of country objects; indicator: INDICATORS entry.
 // highlightCode: the best value gets the amber bar.
@@ -43,7 +53,7 @@ export function verticalBars(countries, indicator, highlightCode) {
     const y = padT + plotH - h;
     const best = c.code === highlightCode;
     bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${best ? '#e39a2d' : '#0e4f4a'}"/>`;
-    bars += `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2b2a">${shortNum(v)}</text>`;
+    bars += `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2b2a">${scaleLabel(indicator, v)}</text>`;
     bars += `<text x="${(x + barW / 2).toFixed(1)}" y="${(H - padB + 20).toFixed(1)}" text-anchor="middle" font-size="12" fill="#4a5a58">${esc(c.flag)}</text>`;
   });
   let grid = '';
@@ -51,7 +61,7 @@ export function verticalBars(countries, indicator, highlightCode) {
     const gy = padT + (plotH * g) / 4;
     const gv = max * (1 - g / 4);
     grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - 16}" y2="${gy.toFixed(1)}" stroke="#e3dcc9" stroke-width="1"/>`;
-    grid += `<text x="${padL - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#7a857f">${shortNum(gv)}</text>`;
+    grid += `<text x="${padL - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#7a857f">${scaleLabel(indicator, gv)}</text>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of ${esc(indicator.label)}" style="width:100%;height:auto;display:block">${grid}${bars}<line x1="${padL}" y1="${padT + plotH}" x2="${W - 16}" y2="${padT + plotH}" stroke="#b9b09a" stroke-width="1"/></svg>`;
 }

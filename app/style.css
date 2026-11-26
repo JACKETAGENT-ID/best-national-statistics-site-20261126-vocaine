@@ -138,6 +138,7 @@ td.best { font-weight: 700; color: var(--teal-deep); background: #fbf0d7; }
 tr.first td { font-weight: 700; }
 .rank { width: 3rem; text-align: center; }
 .unit { font-weight: 400; font-size: 0.82rem; color: var(--faint); }
+.head-unit { color: #c8d4cf; }
 .btn {
   display: inline-block; margin-top: 1rem; padding: 0.6rem 1.1rem; border-radius: 8px;
   background: var(--teal); color: #fff; text-decoration: none; font-weight: 700;

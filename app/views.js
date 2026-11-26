@@ -151,7 +151,7 @@ export function rankingsView(query) {
         <th scope="col">#</th>
         <th scope="col"><a href="#/rankings?i=${indId}&amp;sort=name&amp;dir=${sort === 'name' ? nextDir : 'asc'}">Country${sort === 'name' ? (dir === 'asc' ? ' ↑' : ' ↓') : ''}</a></th>
         <th scope="col">Region</th>
-        <th scope="col" class="num"><a href="#/rankings?i=${indId}&amp;sort=value&amp;dir=${sort === 'value' ? nextDir : 'desc'}">${esc(ind.label)} (${esc(ind.unit)})${sort === 'value' ? (dir === 'desc' ? ' ↓' : ' ↑') : ''}</a></th>
+        <th scope="col" class="num"><a href="#/rankings?i=${indId}&amp;sort=value&amp;dir=${sort === 'value' ? nextDir : 'desc'}">${esc(ind.label)}${sort === 'value' ? (dir === 'desc' ? ' ↓' : ' ↑') : ''}<br><span class="unit head-unit">${esc(ind.unit)}</span></a></th>
         <th scope="col" class="num">Rank</th>
       </tr></thead>
       <tbody>${trs}</tbody>
